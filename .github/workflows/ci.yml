@@ -9,7 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch SHA-256 repositories; a plain clone can.
+      - name: Check out
+        run: |
+          git clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          git fetch origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .
@@ -21,7 +26,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch SHA-256 repositories; a plain clone can.
+      - name: Check out
+        run: |
+          git clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          git fetch origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
       - name: Tests (downloads Forgejo)
