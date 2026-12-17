@@ -1,0 +1,47 @@
+# Operations that the tests call but that cannot succeed against a plain
+# test instance. Format: METHOD /path  # reason
+# `dart run tool/api_coverage.dart` reports an entry here as stale once the
+# operation starts to succeed.
+
+# Actions: need a runner that has executed a workflow (none is available).
+GET /actions/run  # only answers to an Actions job token
+GET /repos/{owner}/{repo}/actions/runs/{run_id}  # needs an executed run
+DELETE /repos/{owner}/{repo}/actions/runs/{run_id}  # needs an executed run
+GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts  # needs an executed run
+POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel  # needs an executed run
+GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs  # needs an executed run
+GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs  # needs an executed run
+POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun  # needs an executed run
+GET /repos/{owner}/{repo}/actions/jobs/{job_id}  # needs an executed job
+GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs  # needs an executed job
+POST /repos/{owner}/{repo}/actions/jobs/{job_id}/rerun  # needs an executed job
+GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}  # needs an uploaded artifact
+GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/zip  # needs an uploaded artifact
+DELETE /repos/{owner}/{repo}/actions/artifacts/{artifact_id}  # needs an uploaded artifact
+POST /repos/{owner}/{repo}/actions/workflows/{workflowfilename}/dispatches  # needs a workflow file and a runner
+
+# ActivityPub: federation endpoints require HTTP-signed requests from a remote
+# actor; only the instance actor document is public.
+POST /activitypub/actor/inbox  # needs a signed request
+POST /activitypub/actor/outbox  # needs a signed request
+GET /activitypub/repository-id/{repository-id}  # needs a signed request
+POST /activitypub/repository-id/{repository-id}/inbox  # needs a signed request
+POST /activitypub/repository-id/{repository-id}/outbox  # needs a signed request
+GET /activitypub/user-id/{user-id}  # needs a signed request
+GET /activitypub/user-id/{user-id}/activities/{activity-id}  # needs a signed request
+GET /activitypub/user-id/{user-id}/activities/{activity-id}/activity  # needs a signed request
+POST /activitypub/user-id/{user-id}/inbox  # needs a signed request
+GET /activitypub/user-id/{user-id}/outbox  # needs a signed request
+POST /user/activitypub/follow  # needs a reachable remote ActivityPub actor
+
+# Repository flags: listed in swagger.v1.json, but Forgejo 17.0.3 answers with
+# a router-level "404 page not found" for every method.
+GET /repos/{owner}/{repo}/flags  # route not served
+PUT /repos/{owner}/{repo}/flags  # route not served
+DELETE /repos/{owner}/{repo}/flags  # route not served
+GET /repos/{owner}/{repo}/flags/{flag}  # route not served
+PUT /repos/{owner}/{repo}/flags/{flag}  # route not served
+DELETE /repos/{owner}/{repo}/flags/{flag}  # route not served
+
+# Needs configuration or key material the test instance does not have.
+GET /signing-key.ssh  # no SSH signing key configured

@@ -1,0 +1,28 @@
+name: forgejo_toolkit
+description: Dart toolkit for automating Forgejo environments - download, setup, and interact with local Forgejo instances
+version: 0.2.0
+repository: https://github.com/agilord/forgejo_toolkit
+platforms:
+  linux:
+
+topics:
+  - forgejo
+  - testing
+  - automation
+
+environment:
+  sdk: ^3.8.0
+
+executables:
+  forgejo_toolkit:
+
+dependencies:
+  args: ^2.5.0
+  http: ^1.2.0
+  path: ^1.8.0
+  archive: ^4.0.0
+  crypto: ^3.0.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.24.0

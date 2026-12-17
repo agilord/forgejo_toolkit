@@ -1,0 +1,25 @@
+name: API spec drift
+
+# Weekly: does the latest Forgejo release still match the committed spec?
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - name: Fetch the latest spec and regenerate
+        run: dart run tool/update_api.dart
+      - name: Fail if the API changed
+        run: |
+          git diff --stat -- tool/spec lib/src/api/generated
+          git diff --quiet -- tool/spec lib/src/api/generated || {
+            echo "::error::A newer Forgejo changed the API. Run 'dart run tool/update_api.dart --test' and commit the result."
+            exit 1
+          }
