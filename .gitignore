@@ -1,0 +1,22 @@
+# Files and directories created by pub.
+.dart_tool/
+.packages
+build/
+pubspec.lock
+
+# Conventional directory for build output.
+*.js_
+*.js.deps
+*.js.map
+.dart_tool
+
+# Test coverage
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
